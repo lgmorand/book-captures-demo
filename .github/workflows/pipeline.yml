@@ -1,22 +1,33 @@
 name: Pipeline
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        type: choice
+        options: [fr, en]
+      with-url:
+        type: boolean
 
 jobs:
   build:
-    name: Compilation
+    name: ${{ inputs.lang == 'en' && 'Build' || 'Compilation' }}
     runs-on: ubuntu-latest
     steps:
       - run: echo "Build"
   deploy-dev:
-    name: Déploiement sur DEV
+    name: ${{ inputs.lang == 'en' && 'Deployment on DEV' || 'Déploiement sur DEV' }}
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: DEV
+      url: ${{ steps.retrieve_ip.outputs.IP }}
     steps:
+      - id: retrieve_ip
+        if: inputs.with-url
+        run: echo "IP=https://10.1.12.1" >> "$GITHUB_OUTPUT"
       - run: echo "Deploy to DEV"
   deploy-prd:
-    name: Déploiement sur PRD
+    name: ${{ inputs.lang == 'en' && 'Deployment on PRD' || 'Déploiement sur PRD' }}
     needs: deploy-dev
     runs-on: ubuntu-latest
     environment:
