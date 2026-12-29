@@ -12,7 +12,21 @@
     "glob-parent": "6.0.2"
   },
   "devDependencies": {
-    "gulp4-run-sequence": "^1.0.0"
+    "@angular/cli": "^22.3.2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "aws-sdk": "^2.1693.0",
+    "eslint": "^10.17.0",
+    "gulp4-run-sequence": "^1.0.0",
+    "jest": "^30.5.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
