@@ -1,0 +1,19 @@
+name: Changelog release
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: release-demo
+          fetch-depth: 0
+      # Same notes as the book's action: git log --oneline --pretty=format:"%s" then "- " per line
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(git log v1.0.0..HEAD --oneline --pretty=format:'- "%s"')
+          gh release create v2.0.0 --target release-demo --title v2.0.0 --notes "$notes"

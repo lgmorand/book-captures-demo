@@ -1,0 +1,30 @@
+name: Release assets
+on:
+  push:
+    tags: ['1.0.0.1']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          echo "- update files" > CHANGELOG.txt
+          head -c 2M /dev/urandom > MonApplication.windows.x86.msi
+          head -c 2M /dev/urandom > MonApplication.windows.x64.msi
+          head -c 1M /dev/urandom > MonApplication.linux.tar.gz
+          head -c 2M /dev/urandom > MyApplication.windows.x86.msi
+          head -c 2M /dev/urandom > MyApplication.windows.x64.msi
+          head -c 1M /dev/urandom > MyApplication.linux.tar.gz
+      - name: Crée une release
+        uses: softprops/action-gh-release@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          files: |
+            CHANGELOG.txt
+            MonApplication.windows.x86.msi
+            MonApplication.windows.x64.msi
+            MonApplication.linux.tar.gz

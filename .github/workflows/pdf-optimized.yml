@@ -1,0 +1,15 @@
+name: Generate PDF - optimized version
+on: workflow_dispatch
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker://lgmorand/github-action-pandoc:1.0.2 # replace with your image
+        with:
+          args: "--standalone --output=readme.pdf README.md"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: "PDF"
+          path: readme.pdf
