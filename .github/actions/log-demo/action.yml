@@ -1,0 +1,9 @@
+name: Log demo
+description: Shows warnings, errors, colors and groups in logs
+inputs:
+  lang:
+    description: Language of the messages
+    default: fr
+runs:
+  using: node24
+  main: index.js

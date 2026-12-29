@@ -1,0 +1,16 @@
+name: Logs
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        type: choice
+        options: [fr, en]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/log-demo
+        with:
+          lang: ${{ inputs.lang }}

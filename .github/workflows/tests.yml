@@ -1,0 +1,16 @@
+name: Tests
+on: workflow_dispatch
+
+jobs:
+  mon-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: build
+        run: sleep 1
+      - name: deploy
+        run: sleep 1
+      - name: Run integration tests
+        run: sleep 117
+      - name: Create package
+        run: sleep 1

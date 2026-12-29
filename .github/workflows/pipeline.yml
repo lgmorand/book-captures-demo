@@ -1,0 +1,25 @@
+name: Pipeline
+on: workflow_dispatch
+
+jobs:
+  build:
+    name: Compilation
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build"
+  deploy-dev:
+    name: Déploiement sur DEV
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: DEV
+    steps:
+      - run: echo "Deploy to DEV"
+  deploy-prd:
+    name: Déploiement sur PRD
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment:
+      name: PRD
+    steps:
+      - run: echo "Deploy to PRD"

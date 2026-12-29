@@ -1,0 +1,9 @@
+name: Pre and post
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lgmorand/github-action-prepost@main
