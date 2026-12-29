@@ -1,14 +1,8 @@
-name: Matrix exclude
-on:
-  workflow_dispatch:
-    inputs:
-      lang:
-        type: choice
-        options: [fr, en]
+name: Matrix exclude EN
+on: workflow_dispatch
 
 jobs:
   myjob:
-    name: ${{ inputs.lang == 'en' && 'myjob' || 'monjob' }}
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:

@@ -1,0 +1,17 @@
+name: Matrix exclude FR
+on: workflow_dispatch
+
+jobs:
+  monjob:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+        exclude:
+          - os: macos-latest
+            node: 24
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
