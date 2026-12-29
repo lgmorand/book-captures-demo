@@ -1,0 +1,22 @@
+name: NuGet
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+     - uses: actions/checkout@v7
+
+     - name: Create the .NET project
+       run: dotnet new console --name DemoNuGet
+
+     - name: Création du fichier NuGet
+       run: dotnet pack --configuration Release
+       working-directory: DemoNuGet
+
+     - name: Ajout de la source
+       run: nuget sources add -name "github" -Source https://nuget.pkg.github.com/lgmorand/index.json -Username lgmorand -Password ${{ secrets.GITHUB_TOKEN }}
+       working-directory: DemoNuGet
+
+     - name: Upload du paquet
+       run: dotnet nuget push "bin/Release/DemoNuGet.1.0.0.nupkg" --source "github"
+       working-directory: DemoNuGet

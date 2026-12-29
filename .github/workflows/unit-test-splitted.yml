@@ -1,0 +1,25 @@
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 3
+  testing:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        test-path:
+          - tests/integration/login/
+          - tests/integration/order/
+          - tests/integration/basket/
+          - tests/integration/other/
+    steps:
+      - name: Run integration tests
+        run: sleep 18
+  packing:
+    runs-on: ubuntu-latest
+    needs: testing
+    steps:
+      - name: Create package
+        run: echo "packing"

@@ -1,0 +1,10 @@
+name: Icons
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log with icons
+        run: |
+          echo "ℹ️ I can also embed icons if I want"
+          echo "any type of icon 💥"
