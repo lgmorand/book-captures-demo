@@ -1,0 +1,8 @@
+name: hack-system
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: self-hosted # indique que l'on veut utiliser un runner self-hosted de notre repository
+    steps:
+      - run: echo "hello vous!"
