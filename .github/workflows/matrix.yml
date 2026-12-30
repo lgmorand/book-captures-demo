@@ -1,11 +1,17 @@
-name: MonJobDeCompilation
+name: Matrix
 on: workflow_dispatch
 
 jobs:
-  monjob:
+  myjob:
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+        exclude:
+          - os: macos-latest
+            node: 24
     steps:
-      - run: echo "Running on ${{ matrix.os }}"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
