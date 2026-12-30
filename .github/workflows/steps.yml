@@ -1,0 +1,18 @@
+name: Steps
+on: workflow_dispatch
+
+jobs:
+  fr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ma première commande
+        run: echo 'exécution de ma commande'
+      - name: ma seconde commande
+        run: echo 'exécution de ma seconde commande'
+  en:
+    runs-on: ubuntu-latest
+    steps:
+      - name: My first command
+        run: echo 'Execution of my command'
+      - name: my second command
+        run: echo 'Execution of my second command'

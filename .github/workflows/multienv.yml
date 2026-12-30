@@ -8,7 +8,7 @@ jobs:
     steps:
       - run: echo DEV
   job2:
-    name: Testing
+    name: Recette
     needs: job1
     runs-on: ubuntu-latest
     environment:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - run: echo test
   job3:
-    name: Loading Testing
+    name: Test de charge
     needs: job1
     runs-on: ubuntu-latest
     environment:

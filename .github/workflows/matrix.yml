@@ -1,8 +1,8 @@
-name: Matrix
+name: MonJobDeCompilation
 on: workflow_dispatch
 
 jobs:
-  myjob:
+  monjob:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]

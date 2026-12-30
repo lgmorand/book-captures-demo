@@ -1,0 +1,19 @@
+name: My workflow with params
+on:
+  workflow_dispatch:
+    inputs:
+      myParam:
+        description: 'my first param'
+        required: true
+        default: 'hello'
+      myParam2:
+        description: 'my second param'
+        required: true
+jobs:
+  my-job:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PARAM1: ${{ inputs.myParam }}
+          PARAM2: ${{ inputs.myParam2 }}
+        run: echo "$PARAM1 $PARAM2"

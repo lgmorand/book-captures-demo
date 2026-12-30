@@ -1,9 +1,15 @@
 name: Hello
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        type: choice
+        options: [fr, en]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: lgmorand/book-captures-demo@hello-action
-        with:
-          firstname: 'Louis-Guillaume'
+      - if: inputs.lang == 'fr'
+        run: echo "::warning::Cette action est obsolète, pensez à migrer sur l'action officielle editeur/nouvelle-action@v1"
+      - if: inputs.lang == 'en'
+        run: echo "::warning::This action is deprecated, consider migrating to official action editor/new-action@v1"
